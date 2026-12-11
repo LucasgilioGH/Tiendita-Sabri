@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La tiendita de Sabri | Catálogo de Juguetes y Juegos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-card: #FFFDF9;
+      --bg-pill: #EFE7DC;
+      --text-dark: #3B2F2F;
+      --text-muted: #6E5D55;
+      --accent-terracotta: #C86D51;
+      --accent-terracotta-hover: #B2593E;
+      --accent-olive: #5C7457;
+      --accent-olive-hover: #4A5F46;
+      --border-soft: #E6DDD0;
+      --shadow-card: 0 6px 18px rgba(59, 47, 47, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header artesanal */
+    header {
+      background: linear-gradient(180deg, #F3ECE1 0%, var(--bg-cream) 100%);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 2rem 1rem 1.5rem;
+      text-align: center;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background-color: var(--bg-pill);
+      color: var(--accent-terracotta);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    header h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    /* Barra de búsqueda y filtros */
+    .controls {
+      max-width: 1200px;
+      margin: 1.25rem auto 0;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .search-box {
+      position: relative;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.8rem 1rem 0.8rem 2.7rem;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-terracotta);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .cat-btn {
+      background-color: var(--bg-pill);
+      color: var(--text-dark);
+      border: 1px solid transparent;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--accent-terracotta);
+    }
+
+    .cat-btn.active {
+      background-color: var(--accent-terracotta);
+      color: #FFFDF9;
+    }
+
+    .results-info {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Grilla de productos */
+    main {
+      max-width: 1200px;
+      margin: 1.5rem auto 3.5rem;
+      padding: 0 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(59, 47, 47, 0.1);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #F4EDE3;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      background-color: rgba(255, 253, 249, 0.92);
+      color: var(--text-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .card-body {
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.12rem;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+      flex-grow: 1;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background-color: var(--accent-olive);
+      color: #FFFDF9;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: var(--radius-md);
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-wa:hover {
+      background-color: var(--accent-olive-hover);
+    }
+
+    .btn-wa svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Modal de imagen ampliada */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 26, 26, 0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 500px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-content img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #F4EDE3;
+    }
+
+    .modal-footer {
+      padding: 1rem 1.25rem;
+    }
+
+    .modal-footer h3 {
+      font-family: 'Fraunces', serif;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-card);
+      color: var(--text-dark);
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Botón flotante de WhatsApp */
+    .float-wa {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background-color: var(--accent-terracotta);
+      color: #FFFDF9;
+      padding: 0.8rem 1.15rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 8px 20px rgba(200, 109, 81, 0.35);
+      z-index: 900;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .float-wa:hover {
+      background-color: var(--accent-terracotta-hover);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 5rem;
+      border-top: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="brand-badge">Catálogo Online</span>
+    <h1>La tiendita de Sabri</h1>
+    <p>Elegí tu regalo favorito y consultanos precio y stock directo por WhatsApp.</p>
+
+    <div class="controls">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Buscar juego, juguete, personaje..." />
+      </div>
+
+      <div class="categories" id="categoryButtons">
+        <button class="cat-btn active" data-cat="Todos">Todos (69)</button>
+        <button class="cat-btn" data-cat="Juegos de Mesa">Juegos de Mesa</button>
+        <button class="cat-btn" data-cat="Didácticos y Arte">Didácticos y Arte</button>
+        <button class="cat-btn" data-cat="Roles y Cocina">Roles y Cocina</button>
+        <button class="cat-btn" data-cat="Bebés y Primera Infancia">Bebés y Primera Infancia</button>
+        <button class="cat-btn" data-cat="Aire Libre y Acción">Aire Libre y Acción</button>
+      </div>
+      <div class="results-info" id="resultsInfo">Mostrando 69 productos</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <footer>
+    <p><strong>La tiendita de Sabri</strong> — Consultas y pedidos por WhatsApp al 11 5311-4356</p>
+  </footer>
+
+  <!-- Botón flotante general -->
+  <a class="float-wa" href="https://wa.me/5491153114356?text=%C2%A1Hola%20Sabri!%20Estuve%20viendo%20el%20cat%C3%A1logo%20de%20La%20tiendita%20de%20Sabri%20y%20quer%C3%ADa%20hacerte%20una%20consulta." target="_blank" rel="noopener">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+    <span>Escribinos</span>
+  </a>
+
+  <!-- Modal para ampliar foto -->
+  <div class="modal" id="imgModal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal(event, true)">&times;</button>
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-footer">
+        <h3 id="modalTitle"></h3>
+        <a id="modalWaBtn" class="btn-wa" href="#" target="_blank" rel="noopener">
+          Preguntar precio y stock por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "5491153114356";
+    // Si guardás las fotos en una subcarpeta (ej: "img/"), cambiá IMG_FOLDER a "img/"
+    const IMG_FOLDER = "";
+
+    const products = [
+      { id: 1, img: "1.jpeg", title: "Flotador Inflable Capibara", cat: "Aire Libre y Acción", desc: "Salvavidas infantil con diseño de carpincho y agujeros para las piernas." },
+      { id: 2, img: "2.jpeg", title: "Juego 5 en Línea (Bontus)", cat: "Juegos de Mesa", desc: "Juego de estrategia portátil; colocá tus fichas por turno hasta formar una línea de 5." },
+      { id: 3, img: "3.jpeg", title: "Tiro al Blanco con Dardo (17 cm)", cat: "Aire Libre y Acción", desc: "Tablero circular de 17 cm de diámetro con dardo seguro incluido." },
+      { id: 4, img: "4.jpeg", title: "Juego Frutas en Línea (Bontus)", cat: "Juegos de Mesa", desc: "Juego de ingenio para ordenar frutas en el tablero por color y número (+7 años)." },
+      { id: 5, img: "5.jpeg", title: "Detective de Animales (Bontus)", cat: "Juegos de Mesa", desc: "Juego infantil de preguntas para descubrir el animal oculto; incluye Bingo y Memoria." },
+      { id: 6, img: "6.jpeg", title: "Juego de Mesa Count Up", cat: "Juegos de Mesa", desc: "Juego de estrategia y deducción numérica para predecir los números de tus rivales." },
+      { id: 7, img: "7.jpeg", title: "Juego de Cartas Pío Pío (Artoys)", cat: "Juegos de Mesa", desc: "Juego de bolsillo para juntar huevos, gallina, gallo y nido antes que el zorro." },
+      { id: 8, img: "8.jpeg", title: "Descubrí Quién Es (Kids Club)", cat: "Juegos de Mesa", desc: "Clásico juego de mesa para 2 jugadores de preguntas y deducción de identidad secreta." },
+      { id: 9, img: "9.jpeg", title: "Lienzo para Pintar por Números (Osito)", cat: "Didácticos y Arte", desc: "Bastidor infantil con diseño de osito y abejas; incluye témperas numeradas y 2 pinceles." },
+      { id: 10, img: "10.jpg", title: "Set Casita Dream Home", cat: "Roles y Cocina", desc: "Casita de juguete con muebles y accesorios incluidos (heladera, ropero, sillones y piano)." },
+      { id: 11, img: "11.jpg", title: "Set de Cocina My Kitchen", cat: "Roles y Cocina", desc: "Incluye hornalla, olla con tapa, cubiertos y verduritas de juguete." },
+      { id: 12, img: "12.jpeg", title: "Juego Cante Tutti", cat: "Juegos de Mesa", desc: "Juego de cartas de categorías y letras; una forma distinta y rápida de jugar al Tutti Frutti." },
+      { id: 13, img: "13.jpeg", title: "Set Comiditas Capibara", cat: "Roles y Cocina", desc: "Bandeja con forma de carpincho con hamburguesa, papas fritas, pata de pollo, bebida y aderezo." },
+      { id: 14, img: "14.jpeg", title: "Guitarra Musical Toy Story", cat: "Bebés y Primera Infancia", desc: "Guitarra infantil con luces y sonidos de Woody y Buzz Lightyear." },
+      { id: 15, img: "15.jpeg", title: "Touch Game Toy Story", cat: "Juegos de Mesa", desc: "Juego de destreza y pulso tipo Operando con temática de Woody." },
+      { id: 16, img: "16.jpeg", title: "Torre de Topos", cat: "Juegos de Mesa", desc: "Juego de velocidad para apilar los vasos de colores según las cartas y tocar con el martillo." },
+      { id: 17, img: "17.jpeg", title: "Desconfío de los Piratas (Bontus)", cat: "Juegos de Mesa", desc: "Juego de cartas didáctico de astucia y engaño con temática pirata (+4 años)." },
+      { id: 18, img: "18.jpeg", title: "Busca en el Mar (Bontus)", cat: "Juegos de Mesa", desc: "Juego de cartas de animales marinos para pedir y juntar familias (+4 años)." },
+      { id: 19, img: "19.jpeg", title: "Planetas en Línea (Bontus)", cat: "Juegos de Mesa", desc: "Juego de ingenio espacial para ordenar los planetas por color y número (+7 años)." },
+      { id: 20, img: "20.jpg", title: "Kit Glow Sand Art", cat: "Didácticos y Arte", desc: "Arte con arena de 4 colores brillantes y 1 arena que brilla en la oscuridad con botellita incluida." },
+      { id: 21, img: "21.jpeg", title: "Muñeca Luli Star con Bicicleta y Mascota", cat: "Roles y Cocina", desc: "Incluye cambios de ropa, perrito decorador de lápiz y pelo perfumado." },
+      { id: 22, img: "22.jpeg", title: "Set para Pintar con Acuarelas (Marinos)", cat: "Didácticos y Arte", desc: "Incluye 4 láminas ilustradas con pastillas de acuarela incorporadas y pincel." },
+      { id: 23, img: "23.jpeg", title: "El Simulador (Bontus)", cat: "Juegos de Mesa", desc: "Juego de mesa de deducción y engaño para descubrir quién no conoce la palabra clave (3 a 8 jugadores)." },
+      { id: 24, img: "24.jpeg", title: "Micrófono Interactivo Baby Gus", cat: "Bebés y Primera Infancia", desc: "Micrófono infantil con luces, música, melodías y botones brillantes." },
+      { id: 25, img: "25.jpeg", title: "Juego Dino que Muerde", cat: "Juegos de Mesa", desc: "Juego de destreza y reflejos de dinosaurio dentista." },
+      { id: 26, img: "26.jpeg", title: "Valijita Casita de Muñecas", cat: "Roles y Cocina", desc: "Casita portátil con manija, muebles y accesorios incluidos (sillones, cama, ropero y tocador)." },
+      { id: 27, img: "27.jpeg", title: "Fábrica de Tortas (Tiny Art)", cat: "Didácticos y Arte", desc: "Set de masas modeladoras con moldes, manga y herramientas para decorar cupcakes y tortitas." },
+      { id: 28, img: "28.jpeg", title: "Dino Detective (Bontus)", cat: "Juegos de Mesa", desc: "Juego de cartas didáctico de preguntas para adivinar el dinosaurio del adversario (+4 años)." },
+      { id: 29, img: "29.jpeg", title: "Carrera de Bolitas Magnética (96 piezas)", cat: "Didácticos y Arte", desc: "Pista de construcción con bloques magnéticos y bolitas (Kids Club)." },
+      { id: 30, img: "30.jpeg", title: "Ukelele / Guitarra Infantil Kiwi", cat: "Didácticos y Arte", desc: "Instrumento musical de juguete de 4 cuerdas con diseño de kiwi." },
+      { id: 31, img: "31.jpeg", title: "Set de Arte Chupa Chups", cat: "Didácticos y Arte", desc: "Chupetín gigante contenedor con marcadores, accesorios y stickers." },
+      { id: 32, img: "32.jpeg", title: "Connect 4 (Infini Fun)", cat: "Juegos de Mesa", desc: "Clásico juego de estrategia de tablero vertical con fichas rojas y amarillas (+6 años)." },
+      { id: 33, img: "33.jpeg", title: "Juego Las Familias", cat: "Didácticos y Arte", desc: "Juego de lógica y razonamiento tipo rompecabezas para unir las familias." },
+      { id: 34, img: "34.jpeg", title: "Camión de Bomberos Baby Gus", cat: "Bebés y Primera Infancia", desc: "Vehículo infantil de rescate con detalles en relieve." },
+      { id: 35, img: "35.jpeg", title: "Stop! 2.0 con Panel LED (Kids Club)", cat: "Juegos de Mesa", desc: "Versión electrónica renovada con tablero digital de letras y 20 cartas." },
+      { id: 36, img: "36.jpeg", title: "Stop! Clásico (Kids Club)", cat: "Juegos de Mesa", desc: "Juego de rapidez mental con pulsador central, tablero de letras y 33 cartas." },
+      { id: 37, img: "37.jpeg", title: "Set de Masas Plasti Kids", cat: "Didácticos y Arte", desc: "Incluye 4 masas de colores, rodillo, cortante y moldes de frutas y postres (+3 años)." },
+      { id: 38, img: "38.jpeg", title: "Kit Aerógrafo Tiny Color", cat: "Didácticos y Arte", desc: "Set creativo con 12 marcadores, aplicador manual efecto aerógrafo, 8 plantillas y 10 papeles." },
+      { id: 39, img: "39.jpg", title: "Set de Belleza Beauty Girl", cat: "Roles y Cocina", desc: "Incluye secador de pelo de juguete, teléfono celular, peine y hebilla." },
+      { id: 40, img: "40.jpeg", title: "Happy Astronaut", cat: "Juegos de Mesa", desc: "Juego de equilibrio con torre espacial, figuras de astronautas, dado y ruleta de prendas (+3 años)." },
+      { id: 41, img: "41.jpeg", title: "Avión de Telgopor con Disparador", cat: "Aire Libre y Acción", desc: "Avión planeador liviano con pistola lanzadora incluida." },
+      { id: 42, img: "42.jpeg", title: "Juego de Cartas Bichos (Maldón)", cat: "Juegos de Mesa", desc: "Juego de azar y audacia para decidir hasta cuándo arriesgar." },
+      { id: 43, img: "43.jpeg", title: "Carrera de Autos (Gatogarabato)", cat: "Juegos de Mesa", desc: "Juego de mesa de recorrido y dados para ser el primero en llegar a la meta (+3 años)." },
+      { id: 44, img: "44.jpeg", title: "Tiki Bara (Gatogarabato)", cat: "Juegos de Mesa", desc: "Juego de recorrido con temática de capibaras estilo juego de la oca (2 a 4 jugadores, +3 años)." },
+      { id: 45, img: "45.jpeg", title: "Sartén con Comida y Tenedor", cat: "Roles y Cocina", desc: "Sartén de juguete con huevo frito, salchichas, carne y tenedor." },
+      { id: 46, img: "46.jpeg", title: "Primeras Palabras", cat: "Didácticos y Arte", desc: "Juego didáctico de lectura y asociación de palabras con ilustraciones (4 a 7 años)." },
+      { id: 47, img: "47.jpg", title: "Reloj Didáctico con Encastre (Learning Clock)", cat: "Didácticos y Arte", desc: "Reloj con forma de sapo, agujas móviles y 12 piezas geométricas numeradas (+3 años)." },
+      { id: 48, img: "48.jpeg", title: "Cubos de Expresiones en Estuche", cat: "Juegos de Mesa", desc: "Juego de ingenio y rapidez visual con cubos de caras intercambiables y cartas en caja." },
+      { id: 49, img: "49.jpeg", title: "Set 2 Autos a Fricción Avengers", cat: "Aire Libre y Acción", desc: "Pack de autos de Iron Man y Capitán América con mecanismo a fricción." },
+      { id: 50, img: "50.jpg", title: "Set de Maquillaje Pink Magic", cat: "Roles y Cocina", desc: "Estuche con forma de monita con sombras de colores, labial y aplicador." },
+      { id: 51, img: "51.jpg", title: "Set de Doctor con Tensiómetro", cat: "Roles y Cocina", desc: "Incluye anteojos, tensiómetro de juguete, frascos y caja de medicamentos (+3 años)." },
+      { id: 52, img: "52.jpeg", title: "Binoculares Infantiles Camuflados", cat: "Aire Libre y Acción", desc: "Largavistas de juguete diseño explorador (+3 años)." },
+      { id: 53, img: "53.jpg", title: "Set de Cocina Kitchen Set", cat: "Roles y Cocina", desc: "Incluye anafe, olla con tapa, plato, pata de pollo y cubiertos (+3 años)." },
+      { id: 54, img: "54.jpeg", title: "Piano Musical Delfín Ocean Band", cat: "Bebés y Primera Infancia", desc: "Teclado infantil portátil con luces y melodías (+24 meses)." },
+      { id: 55, img: "55.jpg", title: "Set de Belleza Beauty Girl (Espejo Flor)", cat: "Roles y Cocina", desc: "Incluye secador de pelo, anteojos, espejo con forma de flor, ruleros y accesorios (+3 años)." },
+      { id: 56, img: "56.jpg", title: "Teléfono Musical Fun Phone", cat: "Bebés y Primera Infancia", desc: "Teléfono de juguete con forma de corazón, luces y sonidos." },
+      { id: 57, img: "57.jpeg", title: "Mordillo y Sonajero Toys Baby", cat: "Bebés y Primera Infancia", desc: "Aro infantil con 3 figuras texturadas para bebés (+3 meses)." },
+      { id: 58, img: "58.jpeg", title: "Set de Sonajeros Divertidos (Baby Gus)", cat: "Bebés y Primera Infancia", desc: "Pack multisensorial con sonajero de dinosaurio y aro con llaves texturadas." },
+      { id: 59, img: "59.jpeg", title: "Piano Musical Ranita", cat: "Bebés y Primera Infancia", desc: "Teclado infantil con teclas numeradas y diseño de rana (en caja)." },
+      { id: 60, img: "60.jpeg", title: "Mini Dispenser de Agua Patito (13 cm)", cat: "Roles y Cocina", desc: "Dispenser funcional infantil de 13 cm con bidón y vasito incluido." },
+      { id: 61, img: "61.jpg", title: "Juego de Pesca Magnético World Ocean Day", cat: "Aire Libre y Acción", desc: "Caña de pescar con imán y animales marinos coloridos (+3 años)." },
+      { id: 62, img: "62.jpg", title: "Set Espacial Space Exploration", cat: "Aire Libre y Acción", desc: "Incluye 2 astronautas, cohetes y naves espaciales de juguete (+3 años)." },
+      { id: 63, img: "63.jpeg", title: "Mini Máquina Atrapa Bolitas (Catch The Ball)", cat: "Juegos de Mesa", desc: "Juego de destreza tipo grúa mecánica con palancas y pelotitas incluidas (+3 años)." },
+      { id: 64, img: "64.jpg", title: "Muñeca Angel Girl con Tocador", cat: "Roles y Cocina", desc: "Incluye muñeca articulada, tocador con espejo, banqueta, cepillo y ruleros (+3 años)." },
+      { id: 65, img: "65.jpeg", title: "Set Dentista Rosa", cat: "Roles y Cocina", desc: "Incluye dentadura de juguete, anteojos, cepillo, espejo dental y accesorios (+3 años)." },
+      { id: 66, img: "66.jpeg", title: "Básquet de Mesa (Basketball Fierce)", cat: "Juegos de Mesa", desc: "Juego competitivo para 2 jugadores con lanzadores a resorte y pelotitas (+3 años)." },
+      { id: 67, img: "67.jpeg", title: "Dame Más! (Bontus)", cat: "Juegos de Mesa", desc: "Juego de cartas de riesgo y estrategia para acumular riquezas sin repetir valores (3 a 8 jugadores, +8 años)." },
+      { id: 68, img: "68.jpeg", title: "Dinosaurio para Pintar (Graffiti Dinosaurs)", cat: "Didácticos y Arte", desc: "Figura de dinosaurio blanco con paleta, pincel y 3 pinturas incluidas." },
+      { id: 69, img: "69.jpeg", title: "Plasti Kids Dentista", cat: "Didácticos y Arte", desc: "Set de masas moldeadoras con cabeza de paciente y herramientas de dentista." }
+    ];
+
+    const grid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+    const resultsInfo = document.getElementById("resultsInfo");
+    const catButtons = document.querySelectorAll(".cat-btn");
+
+    let activeCategory = "Todos";
+
+    function buildWhatsAppLink(productTitle) {
+      const msg = `¡Hola! Me interesa consultar precio y stock de: *${productTitle}* (visto en La tiendita de Sabri).`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderProducts() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = products.filter((p) => {
+        const matchesCat = activeCategory === "Todos" || p.cat === activeCategory;
+        const matchesText =
+          p.title.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query) ||
+          p.cat.toLowerCase().includes(query);
+        return matchesCat && matchesText;
+      });
+
+      resultsInfo.textContent =
+        filtered.length === 1
+          ? "Mostrando 1 producto"
+          : `Mostrando ${filtered.length} productos`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">No encontramos productos que coincidan con tu búsqueda. Probá con otra palabra.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (p) => `
+          <article class="card">
+            <div class="card-img-wrap" onclick="openModal('${IMG_FOLDER}${p.img}', '${p.title.replace(/'/g, "\\'")}')">
+              <span class="card-tag">${p.cat}</span>
+              <img src="${IMG_FOLDER}${p.img}" alt="${p.title}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">${p.title}</h2>
+              <p class="card-desc">${p.desc}</p>
+              <a class="btn-wa" href="${buildWhatsAppLink(p.title)}" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span>Consultar precio y stock</span>
+              </a>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    catButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        catButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    searchInput.addEventListener("input", renderProducts);
+
+    function openModal(src, title) {
+      document.getElementById("modalImg").src = src;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalWaBtn").href = buildWhatsAppLink(title);
+      document.getElementById("imgModal").classList.add("open");
+    }
+
+    function closeModal(event, force = false) {
+      if (force || event.target.id === "imgModal") {
+        document.getElementById("imgModal").classList.remove("open");
+      }
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
